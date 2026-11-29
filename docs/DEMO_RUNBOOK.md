@@ -18,7 +18,7 @@ About 15 minutes inside the 40-minute presentation. One story, mostly on **Vak S
 | Tab | URL | What it shows at the start |
 |---|---|---|
 | 1 | https://the-vak.contentstackapps.com | Group home, banner "Riding from France? Come and see us at The Vak Biarritz and Nice." |
-| 2 | https://vak-snow.contentstackapps.com | Snow production home, hero "Flat country, steep ambitions.", same France banner |
+| 2 | https://vak-snow.contentstackapps.com | Snow production home, hero "Flat country, steep ambitions.", same France banner; the hero button is "Shop jackets" (A) or "Beat the Cold" (B), drawn at random by the A/B test |
 | 3 | https://vak-snow-preview.contentstackapps.com | Snow **preview** site, "Start Editing" button bottom right |
 | 4 | Agent OS → project The Vak → Agents → **Vak SEO Reviewer** → **Executions** | Finished runs (78/100) |
 
@@ -55,6 +55,8 @@ Tab 2 (production, fresh visitor after step 0.2).
 2. **Behaviour:** open **Jackets** (`/jackets`), back to the home, then **Goggles** (`/goggles`), back to the home.
    From the 2nd category visit, the hero becomes **"Back for more? The cold front is yours."** with **Shop the powder kit**, and the France banner stays.
 3. How: each category page view increments a counter (first-party cookie `vak_category_views`) sent to Personalize as the attribute `category_views`; the audience **"Snow enthusiasts"** matches from 2 visits; the experience **"Snow home hero"** serves its variant of the home entry.
+
+4. **A/B test:** Personalize → project Vak Snow → **Hero CTA test** (A/B Test, Active). Variants **A - Shop jackets (control)** / **B - Beat the Cold (Polaris)**, 50/50, metric **hero_cta_click** (sent by the site on hero CTA clicks), target Everyone. **Analytics** shows the conversion rate per variant (40 simulated visitors, 20/20) and "No significant statistical information yet". B's copy was proposed by Polaris in Visual Builder and written in the variant in Visual Builder (subheading) and via the CMA (button label, see FRICTION_LOG 47).
 
 > "No form, no login: behaviour decides the hero. On an e-commerce site, +1 to 2 % conversion from relevance like this is significant revenue. In production the score would come from the CDP (Lytics)."
 
@@ -132,7 +134,7 @@ Then `?reset-demo` on the group and Snow sites (step 0.2). Nothing to reset for 
 
 - Preview site: Launch project **vak-snow**, environment **preview** (`EDIT_MODE=preview`). Production: `EDIT_MODE=off`.
 - Contentstack environment **preview** (Vak Snow): default Live Preview environment; base URLs on the preview site; mirrors production's published versions (`scripts/mirror-to-preview.cjs`).
-- Personalize project **Vak Snow**: experiences "Local announcement by country" and "Snow home hero"; audiences "Visitors in …" and "Snow enthusiasts"; attribute `category_views`. Scripts: `SITE=SNOW node scripts/personalize-geo.cjs`, `node scripts/personalize-snow-enthusiasts.cjs`.
+- Personalize project **Vak Snow**: experiences "Local announcement by country", "Snow home hero" (priority over the A/B test) and the A/B test "Hero CTA test" (event `hero_cta_click`); audiences "Visitors in …" and "Snow enthusiasts"; attribute `category_views`. Scripts: `SITE=SNOW node scripts/personalize-geo.cjs`, `node scripts/personalize-snow-enthusiasts.cjs`.
 - Release **New Year Snow** (`blt60b402aa1b184bdd`): First Tracks campaign v10, scheduled 2027-01-01 00:00 UTC on `development` and `preview`. The current draft (v11) is today's text.
 - Agent **Vak SEO Reviewer** (Agent OS, project The Vak): On Demand, input *Page URL path*; tools Get All Entries by Content Type, Get Single Entry, Brand Kit voice profile (Vak Snow); read-only.
 - Diagnostics: on the preview site, `<meta name="vak-preview-status">` says `ok` or why a preview request fell back to published content.
