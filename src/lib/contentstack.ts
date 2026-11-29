@@ -17,6 +17,8 @@ export type PreviewParams = {
   content_type_uid?: string;
   entry_uid?: string;
   preview_timestamp?: string;
+  /** Entry variant picked in Visual Builder's variant/audience selector (CMS variant UID), see LivePreview.tsx. */
+  variant?: string;
 };
 
 type Ctx = {
@@ -83,7 +85,9 @@ function createCtx(lang: Lang, preview?: PreviewParams | null, variantAliases: s
   }
   // The preview site tags every page (the SDK's "Start Editing" button reads the locale from them);
   // a production site never does.
-  return { stack, locale: LOCALE_BY_LANG[lang], editable: isPreview || mode === "preview", variantAliases };
+  // Visual Builder previewing an audience: fetch that entry variant (the CDA accepts variant UIDs as well as aliases).
+  const previewVariant = isPreview && preview?.variant && /^cs[0-9a-f]+$/.test(preview.variant) ? [preview.variant] : undefined;
+  return { stack, locale: LOCALE_BY_LANG[lang], editable: isPreview || mode === "preview", variantAliases: previewVariant ?? variantAliases };
 }
 
 function tag<T extends EntryBase>(ctx: Ctx, contentType: string, entry: T | undefined): T | undefined {

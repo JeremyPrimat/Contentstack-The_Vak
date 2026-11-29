@@ -22,6 +22,7 @@ function previewParams(sp: Record<string, string | string[] | undefined>): Previ
     content_type_uid: one("content_type_uid"),
     entry_uid: one("entry_uid"),
     preview_timestamp: one("preview_timestamp"),
+    variant: one("variant"),
   };
 }
 
