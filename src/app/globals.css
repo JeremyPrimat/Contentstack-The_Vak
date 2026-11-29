@@ -233,3 +233,8 @@ img.universe-media { position: absolute; inset: 0; width: 100%; height: 100%; ob
 .site-group { --logo-mark: #D9A441; }
 .logo-lockup { height: 26px; width: auto; display: block; color: var(--ink); }
 .logo-monogram-svg { height: 24px; width: auto; display: block; }
+
+/* Visual Builder block wrappers (edit tags only): a real box, so a click in a block's whitespace selects it. */
+.vb-blocks { display: flow-root; }
+.vb-blocks.visual-builder__empty-block-parent { min-height: 160px; }
+.vb-block { display: flow-root; }

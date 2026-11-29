@@ -32,7 +32,8 @@ export async function proxy(request: NextRequest) {
 
   const lang = first && PREFIXED.has(first) ? first : "en";
   const remainder = first && PREFIXED.has(first) ? rest : [first, ...rest].filter(Boolean);
-  const isPreview = url.searchParams.has("live_preview");
+  // A production site with a separate preview site (EDIT_MODE=off) never serves the editable preview tree.
+  const isPreview = url.searchParams.has("live_preview") && process.env.EDIT_MODE !== "off";
   const path = remainder.length ? "/" + remainder.join("/") : "";
 
   const target = url.clone();
