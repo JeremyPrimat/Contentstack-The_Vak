@@ -91,6 +91,7 @@ Personalize project linked to The Vak, custom attribute `affinity`, audiences Su
 
 ### Demo
 
+- `docs/DEMO_RUNBOOK.md`: the panel demo (15 min, Vak Snow): tabs, click path, reset, fallbacks. Preview site `vak-snow-preview.contentstackapps.com` (Launch environment `preview`, `EDIT_MODE=preview`) with Visual Builder, Personalize audience "Snow enthusiasts", release "New Year Snow", agent "Vak SEO Reviewer".
 - `docs/DEMO_SCRIPT_SHORT.md`: the demo on one page. `docs/DEMO_SCRIPT.md`: the full script (clicks, talking points, fallbacks, likely questions). `docs/AI_SHOWCASE.md`: Polaris prompts and the on-demand agents.
 - `node scripts/demo-reset.cjs` puts the Vak Snow demo content back in its starting state (home carousel "Best sellers", the Polaris guide *Layering for a cold front* as an unpublished draft). `--dry-run` shows what would change.
 - **Agent OS**: *Vak Demand agent* (on-demand trigger with inputs *Trend signal* and *Headline*; tools Get Single Entry + Update an Entry on Vak Snow, running as the user; no publish tool) reorders the Vak Snow home "Best sellers" carousel from a trend signal and leaves a draft for review. Run it from Agent OS or from Polaris (`@vak_demand_agent`).

@@ -120,6 +120,10 @@ async function main() {
   await resetGuide(stack);
   await resetCampaigns(stack);
   console.log(DRY ? "Dry run: nothing changed." : "Vak Snow demo content reset.");
+  // The visitor side lives in the browser (counter cookies + Personalize user): reset it there.
+  console.log("Now reset the visitor in the presenting browser (clears counters and the Personalize user):");
+  console.log("  https://the-vak.contentstackapps.com/?reset-demo");
+  console.log("  https://vak-snow.contentstackapps.com/?reset-demo");
 }
 
 main().catch((e) => {
