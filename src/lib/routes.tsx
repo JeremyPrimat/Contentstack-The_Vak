@@ -98,21 +98,8 @@ async function withPreviewFallback<T>(previewKey: string, load: (preview: Previe
   if (!previewKey) return load(null);
   const preview = JSON.parse(previewKey) as PreviewParams;
   try {
-    const result = await load(preview);
-    // With a release tracker, the timestamped query can also come back empty (page not found): same retry.
-    if (result == null && preview.preview_timestamp) return await load({ ...preview, preview_timestamp: undefined });
-    return result;
+    return await load(preview);
   } catch (error) {
-    // Timeline: the Delivery SDK sends preview_timestamp as a header, which the Preview API rejects for a
-    // release tracker ("tracker is invalid"). The tracker already holds the date picked in Timeline, so
-    // retry with the same hash and no timestamp before giving up on the preview.
-    if (preview.preview_timestamp) {
-      try {
-        return await load({ ...preview, preview_timestamp: undefined });
-      } catch {
-        // fall through to published content
-      }
-    }
     const e = error as { message?: string; error_message?: string; status?: number };
     const message = e.error_message || e.message || "unknown error";
     previewStatus().value = `fallback: ${e.status ?? ""} ${message}`.slice(0, 200);
