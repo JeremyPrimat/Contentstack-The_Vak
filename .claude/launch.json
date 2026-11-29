@@ -1,9 +1,57 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "group", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev:group"], "port": 3000 },
-    { "name": "surf", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev:surf"], "port": 3001 },
-    { "name": "skate", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev:skate"], "port": 3002 },
-    { "name": "snow", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev:snow"], "port": 3003 }
+    {
+      "name": "group",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev:group"
+      ],
+      "port": 3000
+    },
+    {
+      "name": "surf",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev:surf"
+      ],
+      "port": 3001
+    },
+    {
+      "name": "skate",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev:skate"
+      ],
+      "port": 3002
+    },
+    {
+      "name": "snow",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev:snow"
+      ],
+      "port": 3003
+    },
+    {
+      "name": "snow-preview",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "SITE=snow",
+        "EDIT_MODE=preview",
+        "CONTENTSTACK_LIVE_PREVIEW_ENVIRONMENT=preview",
+        "NEXT_DIST_DIR=.next-snow-preview",
+        "npx",
+        "next",
+        "dev",
+        "-p",
+        "3013"
+      ],
+      "port": 3013
+    }
   ]
 }

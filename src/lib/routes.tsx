@@ -91,6 +91,9 @@ async function resolveWith(lang: Lang, slug: string[], preview: PreviewParams | 
  * A preview hash expires (or is opened outside the CMS): fall back to published
  * content instead of failing the page.
  */
+/** Per-request status of the Live Preview fetch, shown as a <meta> on the preview site to diagnose fallbacks. */
+const previewStatus = cache(() => ({ value: "" }));
+
 async function withPreviewFallback<T>(previewKey: string, load: (preview: PreviewParams | null) => Promise<T>): Promise<T> {
   if (!previewKey) return load(null);
   const preview = JSON.parse(previewKey) as PreviewParams;
@@ -107,7 +110,10 @@ async function withPreviewFallback<T>(previewKey: string, load: (preview: Previe
         // fall through to published content
       }
     }
-    console.warn("[live-preview] preview request failed, serving published content:", (error as Error).message);
+    const e = error as { message?: string; error_message?: string; status?: number };
+    const message = e.error_message || e.message || "unknown error";
+    previewStatus().value = `fallback: ${e.status ?? ""} ${message}`.slice(0, 200);
+    console.warn("[live-preview] preview request failed, serving published content:", message);
     return load(null);
   }
 }
@@ -181,6 +187,7 @@ export async function RouteView({ lang, slug, preview, variant = "" }: { lang: L
         <LivePreview apiKey={lp.apiKey} environment={lp.environment} appHost={lp.appHost} locale={LOCALE_BY_LANG[lang]} mode={lp.mode === "preview" ? "preview" : "iframe"} />
       ) : null}
       {lp.mode === "preview" ? <PageContextMeta r={r} /> : null}
+      {lp.mode === "preview" && key ? <meta name="vak-preview-status" content={previewStatus().value || "ok"} /> : null}
       {getSite().isGroup && personalizeProjectUid() ? <AffinityTracker projectUid={personalizeProjectUid()!} /> : null}
       {!getSite().isGroup && personalizeProjectUid() && r.kind === "listing" && r.category ? <CategoryTracker projectUid={personalizeProjectUid()!} /> : null}
       {variant && personalizeProjectUid() ? (
