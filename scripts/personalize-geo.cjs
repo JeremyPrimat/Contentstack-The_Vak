@@ -14,7 +14,9 @@ const path = require("path");
 const U = require(path.join(process.env.HOME, ".npm-global/lib/node_modules/@contentstack/cli/node_modules/@contentstack/cli-utilities"));
 
 const ENV_FILE = path.join(__dirname, "..", ".env.local");
-const PROJECT = fs.readFileSync(ENV_FILE, "utf8").match(/^VAK_GROUP_PERSONALIZE_PROJECT_UID=(.+)$/m)[1].trim();
+// SITE=SNOW node scripts/personalize-geo.cjs sets up the same experience on another site (default: the group site).
+const SITE = (process.env.SITE || "GROUP").toUpperCase();
+const PROJECT = fs.readFileSync(ENV_FILE, "utf8").match(new RegExp(`^VAK_${SITE}_PERSONALIZE_PROJECT_UID=(.+)$`, "m"))[1].trim();
 const API = "https://personalize-api.contentstack.com";
 const EXPERIENCE = "Local announcement by country";
 const MARKETS = [
@@ -119,7 +121,7 @@ const ANNOUNCEMENTS = {
 
 /** Creates or updates the header entry variant of each country in every locale, then publishes it. */
 async function writeHeaderVariants(cmsVariants) {
-  const apiKey = fs.readFileSync(ENV_FILE, "utf8").match(/^VAK_GROUP_API_KEY=(.+)$/m)[1].trim();
+  const apiKey = fs.readFileSync(ENV_FILE, "utf8").match(new RegExp(`^VAK_${SITE}_API_KEY=(.+)$`, "m"))[1].trim();
   const cma = async (method, p, body, version) => {
     const h = { ...headers, api_key: apiKey, ...(version ? { api_version: version } : {}) };
     delete h["x-project-uid"];
@@ -128,6 +130,13 @@ async function writeHeaderVariants(cmsVariants) {
     if (!res.ok) throw new Error(`${method} ${p} → ${res.status} ${JSON.stringify(json)}`);
     return json;
   };
+  // An experience created through the API gets a variant group that is linked to no content type: link it to header.
+  const exp = (await call("GET", "/experiences")).find((e) => e.name === EXPERIENCE);
+  const group = (await cma("GET", "/variant_groups")).variant_groups.find((g) => g.uid === exp._cms.variantGroup);
+  if (!group.content_types.some((c) => c.uid === "header")) {
+    await cma("PUT", `/variant_groups/${group.uid}`, { name: group.name, content_types: [...group.content_types, { uid: "header", status: "linked" }] });
+    console.log(`variant group ${group.uid} linked to header`);
+  }
   const header = (await cma("GET", "/content_types/header/entries?locale=en-us")).entries[0];
   const versions = (await call("GET", `/experiences/${(await call("GET", "/experiences")).find((e) => e.name === EXPERIENCE).uid}/versions`)).find((v) => v.status === "ACTIVE");
   for (const v of versions.variants) {
