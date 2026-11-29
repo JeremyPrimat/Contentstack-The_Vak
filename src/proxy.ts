@@ -27,6 +27,19 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(target, 308);
   }
   if (first === "preview" || first === "__v" || first === "studio") return new NextResponse(null, { status: 404 });
+
+  // Demo reset: ?reset-demo forgets the visitor (engagement counters + Personalize user and manifest),
+  // so the next page is served to a brand-new visitor with the default content.
+  if (url.searchParams.has("reset-demo")) {
+    const clean = url.clone();
+    clean.searchParams.delete("reset-demo");
+    const response = NextResponse.redirect(clean, 307);
+    for (const c of request.cookies.getAll()) {
+      if (c.name.startsWith("vak_") || c.name.startsWith("cs-personalize")) response.cookies.set(c.name, "", { path: "/", maxAge: 0 });
+    }
+    response.headers.set("Cache-Control", "no-store");
+    return response;
+  }
   // Contentstack Studio's editor iframe (Canvas URL): served as is.
   if (first === "studio-canvas") return NextResponse.next();
 
@@ -54,6 +67,9 @@ export async function proxy(request: NextRequest) {
       const n = Number(request.cookies.get(`vak_${a}_views`)?.value);
       if (n > 0) views[`${a}_views`] = n;
     }
+    // Category page views on a brand site (CategoryTracker): "Snow enthusiasts" on Vak Snow.
+    const categoryViews = Number(request.cookies.get("vak_category_views")?.value);
+    if (categoryViews > 0) views.category_views = categoryViews;
     const liveAttributes = explicit || Object.keys(views).length ? { ...views, ...explicit } : undefined;
     const sdk = await Personalize.init(PERSONALIZE_PROJECT_UID, { request, liveAttributes });
     if (explicit) await sdk.set(explicit); // remember it for the next visits
