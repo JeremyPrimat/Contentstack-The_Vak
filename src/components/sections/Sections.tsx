@@ -19,7 +19,10 @@ function HeroCarousel({ data, lang }: Props<"hero_carousel">) {
               {s.eyebrow ? <p className="eyebrow" {...s.$?.eyebrow}>{s.eyebrow}</p> : null}
               <h1 {...s.$?.heading}>{s.heading}</h1>
               {s.subheading ? <p className="lede" {...s.$?.subheading}>{s.subheading}</p> : null}
-              <CtaButton cta={s.cta} lang={lang} />
+              {/* Conversion metric of the hero A/B test (PersonalizeEvents). */}
+              <span className="hero-cta" data-personalize-event="hero_cta_click">
+                <CtaButton cta={s.cta} lang={lang} />
+              </span>
             </div>
           </div>
         ))}

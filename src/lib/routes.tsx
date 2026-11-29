@@ -4,6 +4,7 @@ import { cache } from "react";
 import { LivePreview } from "@/components/LivePreview";
 import { AffinityTracker } from "@/components/AffinityTracker";
 import { CategoryTracker } from "@/components/CategoryTracker";
+import { PersonalizeEvents } from "@/components/PersonalizeEvents";
 import { PersonalizeImpressions } from "@/components/PersonalizeImpressions";
 import { Sections } from "@/components/sections/Sections";
 import { SiteShell } from "@/components/SiteShell";
@@ -180,6 +181,7 @@ export async function RouteView({ lang, slug, preview, variant = "" }: { lang: L
       {lp.mode === "preview" && key ? <meta name="vak-preview-status" content={previewStatus().value || "ok"} /> : null}
       {getSite().isGroup && personalizeProjectUid() ? <AffinityTracker projectUid={personalizeProjectUid()!} /> : null}
       {!getSite().isGroup && personalizeProjectUid() && r.kind === "listing" && r.category ? <CategoryTracker projectUid={personalizeProjectUid()!} /> : null}
+      {personalizeProjectUid() && !key ? <PersonalizeEvents projectUid={personalizeProjectUid()!} /> : null}
       {variant && personalizeProjectUid() ? (
         <PersonalizeImpressions projectUid={personalizeProjectUid()!} aliases={variantParamToAliases(variant)} />
       ) : null}
