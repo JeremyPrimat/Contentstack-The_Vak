@@ -62,9 +62,10 @@ Tab 2 (production, fresh visitor).
 ## 5. Timeline — New Year content + audience (2 min)
 
 Tab 3 → Visual Builder (Start Editing on the home).
-1. Open **Timeline** (clock icon in the Visual Builder toolbar) → pick **1 January 2027**.
-   The campaign banner becomes the **New Year drop**: "New Year Snow · from 1 January", "New year, first tracks. Start it in the mountains.", CTA *Shop the New Year drop*. This comes from the release **"New Year Snow"**, scheduled for 1 Jan 2027 00:00 on `development`.
-2. Switch the **audience/variant** picker to **Snow enthusiasts** → the hero shows the enthusiast variant at the same time.
+1. Bottom centre of Visual Builder, switch **Editor → Timeline**. The top bar shows a line from **Today** to **1 Jan 2027** (01:00 Paris time).
+2. Click **1 Jan 2027** → scroll to the campaign banner: it becomes the **New Year drop**: "New Year Snow · from 1 January", "New year, first tracks. Start it in the mountains.", CTA *Shop the New Year drop*. This comes from the release **"New Year Snow"**, scheduled for 1 Jan 2027 00:00 UTC on `preview` and `development`.
+3. Click **Today** → back to "Pack the van. The Alps are calling."
+4. Audience: switch back to **Editor**, open the variant picker (it shows **[Base Entry]**) → **Snow home hero → Snow enthusiasts**. A blue bar says you're viewing the "Snow enthusiasts" variant and the hero becomes "Back for more? The cold front is yours." (the page reloads once in the iframe).
 
 > Line: "What will a snow-interest visitor see on New Year's Day? Content scheduled by release, plus the audience, previewed before it exists."
 

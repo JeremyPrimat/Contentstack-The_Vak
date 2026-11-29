@@ -25,8 +25,6 @@ type Ctx = {
   stack: ReturnType<typeof contentstack.stack>;
   locale: string;
   editable: boolean;
-  /** Request from the Live Preview / Visual Builder / Timeline iframe (has a preview hash). */
-  livePreview?: boolean;
   /** Personalize variant aliases (e.g. cs_personalize_0_1) for content types that have variants. */
   variantAliases: string[];
 };
@@ -89,7 +87,7 @@ function createCtx(lang: Lang, preview?: PreviewParams | null, variantAliases: s
   // a production site never does.
   // Visual Builder previewing an audience: fetch that entry variant (the CDA accepts variant UIDs as well as aliases).
   const previewVariant = isPreview && preview?.variant && /^cs[0-9a-f]+$/.test(preview.variant) ? [preview.variant] : undefined;
-  return { stack, locale: LOCALE_BY_LANG[lang], editable: isPreview || mode === "preview", livePreview: isPreview, variantAliases: previewVariant ?? variantAliases };
+  return { stack, locale: LOCALE_BY_LANG[lang], editable: isPreview || mode === "preview", variantAliases: previewVariant ?? variantAliases };
 }
 
 function tag<T extends EntryBase>(ctx: Ctx, contentType: string, entry: T | undefined): T | undefined {
@@ -133,35 +131,12 @@ const PAGE_REFS = [
   "sections.store_list.stores",
 ];
 
-/**
- * Timeline / releases: the Preview API applies a release's entry versions to entries fetched directly,
- * not to entries resolved as references of another entry. In a preview request, re-fetch the campaigns
- * referenced by campaign banners on their own, so Timeline shows the version scheduled for that date.
- */
-async function withPreviewCampaigns(ctx: Ctx, page: Page | undefined): Promise<Page | undefined> {
-  if (!page || !ctx.livePreview) return page;
-  await Promise.all(
-    (page.sections ?? []).map(async (section) => {
-      const banner = (section as { campaign_banner?: { campaign?: Campaign[] } }).campaign_banner;
-      const ref = banner?.campaign?.[0];
-      if (!banner || !ref?.uid) return;
-      try {
-        const fresh = await ctx.stack.contentType("campaign").entry(ref.uid).locale(ctx.locale).includeFallback().includeReference("brand", "products").fetch<Campaign>();
-        if (fresh) banner.campaign = [tag(ctx, "campaign", fresh as Campaign) as Campaign];
-      } catch {
-        // keep the referenced version
-      }
-    }),
-  );
-  return page;
-}
-
 /** Everything a route needs, bound to one language and one (optional) preview session. */
 export function cms(lang: Lang, preview?: PreviewParams | null, variantAliases: string[] = []) {
   const ctx = createCtx(lang, preview, variantAliases);
   return {
     isPreview: ctx.editable,
-    page: async (url: string) => withPreviewCampaigns(ctx, await findOne<Page>(ctx, "page", "url", url, PAGE_REFS, true)),
+    page: (url: string) => findOne<Page>(ctx, "page", "url", url, PAGE_REFS, true),
     header: async () => (await findMany<Header>(ctx, "header", [], undefined, true))[0],
     footer: async () => (await findMany<Footer>(ctx, "footer"))[0],
     brands: () => findMany<Brand>(ctx, "brand"),

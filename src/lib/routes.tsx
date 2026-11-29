@@ -93,9 +93,20 @@ async function resolveWith(lang: Lang, slug: string[], preview: PreviewParams | 
  */
 async function withPreviewFallback<T>(previewKey: string, load: (preview: PreviewParams | null) => Promise<T>): Promise<T> {
   if (!previewKey) return load(null);
+  const preview = JSON.parse(previewKey) as PreviewParams;
   try {
-    return await load(JSON.parse(previewKey) as PreviewParams);
+    return await load(preview);
   } catch (error) {
+    // Timeline: the Delivery SDK sends preview_timestamp as a header, which the Preview API rejects for a
+    // release tracker ("tracker is invalid"). The tracker already holds the date picked in Timeline, so
+    // retry with the same hash and no timestamp before giving up on the preview.
+    if (preview.preview_timestamp) {
+      try {
+        return await load({ ...preview, preview_timestamp: undefined });
+      } catch {
+        // fall through to published content
+      }
+    }
     console.warn("[live-preview] preview request failed, serving published content:", (error as Error).message);
     return load(null);
   }
