@@ -119,6 +119,25 @@ export function resolveSiteHref(href: string | undefined, lang?: string): string
   }
 }
 
+/**
+ * Where editing (Live Preview SDK, edit tags) is allowed on this deployment:
+ *  - "preview": the preview site (Launch environment "preview"). Edit tags on every page and the
+ *    SDK's "Start Editing" button, which opens the current page in Visual Builder.
+ *  - "off": a production site that has a separate preview site. No SDK, no edit tags, ever.
+ *  - "iframe" (default): production site that is also its stack's Live Preview target
+ *    (no preview site yet). The SDK and edit tags only run inside the CMS iframe.
+ */
+export type EditMode = "preview" | "off" | "iframe";
+export function editMode(): EditMode {
+  const v = process.env.EDIT_MODE;
+  return v === "preview" || v === "off" ? v : "iframe";
+}
+
+/** Contentstack environment the editors preview in (Live Preview default environment). */
+export function livePreviewEnvironment(): string {
+  return process.env.CONTENTSTACK_LIVE_PREVIEW_ENVIRONMENT || getSite().stack.environment;
+}
+
 /** Personalize project of this site, if any (generic var first, then VAK_<SITE>_PERSONALIZE_PROJECT_UID). */
 export function personalizeProjectUid(): string | undefined {
   const site = (process.env.SITE ?? "group").toUpperCase();

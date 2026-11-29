@@ -9,7 +9,7 @@
 import contentstack, { QueryOperation, type LivePreviewQuery } from "@contentstack/delivery-sdk";
 import { addEditableTags, getContentstackEndpoint } from "@contentstack/utils";
 import { LOCALE_BY_LANG, type Lang } from "./i18n";
-import { getSite } from "./site";
+import { editMode, getSite, livePreviewEnvironment } from "./site";
 import type { Article, Brand, Campaign, Category, EntryBase, Footer, Header, Page, Product } from "./types";
 
 export type PreviewParams = {
@@ -47,17 +47,20 @@ export function studioConfig(lang: Lang) {
 
 export function livePreviewSettings() {
   const { stack } = getSite();
+  const mode = editMode();
   return {
-    enabled: Boolean(stack.previewToken),
+    enabled: Boolean(stack.previewToken) && mode !== "off",
+    mode,
     apiKey: stack.apiKey,
-    environment: stack.environment,
+    environment: livePreviewEnvironment(),
     appHost: host(stack.region, "application"),
   };
 }
 
 function createCtx(lang: Lang, preview?: PreviewParams | null, variantAliases: string[] = []): Ctx {
   const { stack: cfg } = getSite();
-  const isPreview = Boolean(preview?.live_preview && cfg.previewToken);
+  const mode = editMode();
+  const isPreview = Boolean(preview?.live_preview && cfg.previewToken) && mode !== "off";
   const stack = contentstack.stack({
     apiKey: cfg.apiKey,
     deliveryToken: cfg.deliveryToken,
@@ -78,7 +81,9 @@ function createCtx(lang: Lang, preview?: PreviewParams | null, variantAliases: s
     };
     stack.livePreviewQuery(query);
   }
-  return { stack, locale: LOCALE_BY_LANG[lang], editable: isPreview, variantAliases };
+  // The preview site tags every page (the SDK's "Start Editing" button reads the locale from them);
+  // a production site never does.
+  return { stack, locale: LOCALE_BY_LANG[lang], editable: isPreview || mode === "preview", variantAliases };
 }
 
 function tag<T extends EntryBase>(ctx: Ctx, contentType: string, entry: T | undefined): T | undefined {

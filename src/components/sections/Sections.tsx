@@ -1,7 +1,7 @@
 import { dayLabel, localizeHref, t, type Lang } from "@/lib/i18n";
 import { Rte } from "@/lib/rte";
 import { resolveSiteHref } from "@/lib/site";
-import type { Section } from "@/lib/types";
+import type { Cslp, Section } from "@/lib/types";
 import { CtaButton, Media, ProductCard, SmartLink } from "../ui";
 
 type SectionData<K extends string> = Section extends infer S ? (S extends Record<K, infer V> ? V : never) : never;
@@ -186,11 +186,36 @@ function StoreList({ data, lang }: Props<"store_list">) {
   );
 }
 
-/** Modular blocks → components. Unknown blocks are skipped so the model can grow ahead of the front end. */
-export function Sections({ sections, lang }: { sections?: Section[]; lang: Lang }) {
+/** Same value as VB_EmptyBlockParentClass in @contentstack/live-preview-utils (not imported: this is a server component). */
+const VB_EMPTY_BLOCK_PARENT_CLASS = "visual-builder__empty-block-parent";
+
+/**
+ * Modular blocks → components. Unknown blocks are skipped so the model can grow ahead of the front end.
+ * With edit tags (Live Preview, preview site), the list and every block get their own wrapper carrying
+ * the block-level tags, so Visual Builder can select a block (also by its whitespace), move or delete it,
+ * and show "+" before/after it, or in the empty list.
+ */
+export function Sections({ sections, lang, tags }: { sections?: Section[]; lang: Lang; tags?: Record<string, Cslp> }) {
+  const list = sections ?? [];
+  const blocks = list.map((section, i) => {
+    const block = renderBlock(section, i, lang);
+    return tags ? (
+      <div key={i} className="vb-block" {...tags[`sections__${i}`]}>
+        {block}
+      </div>
+    ) : (
+      block
+    );
+  });
+  if (!tags) return <>{blocks}</>;
   return (
-    <>
-      {(sections ?? []).map((section, i) => {
+    <div {...tags.sections} data-add-direction="vertical" className={list.length ? "vb-blocks" : `vb-blocks ${VB_EMPTY_BLOCK_PARENT_CLASS}`}>
+      {blocks}
+    </div>
+  );
+}
+
+function renderBlock(section: Section, i: number, lang: Lang) {
         const [type, data] = Object.entries(section)[0] ?? [];
         const key = `${type}-${i}`;
         switch (type) {
@@ -213,7 +238,4 @@ export function Sections({ sections, lang }: { sections?: Section[]; lang: Lang 
           default:
             return null;
         }
-      })}
-    </>
-  );
 }

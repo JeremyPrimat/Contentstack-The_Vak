@@ -8,7 +8,7 @@ import { Sections } from "@/components/sections/Sections";
 import { SiteShell } from "@/components/SiteShell";
 import { CtaButton, Media, ProductCard, SmartLink } from "@/components/ui";
 import { cms, livePreviewSettings, variantParamToAliases, type PreviewParams } from "./contentstack";
-import { LANGS, localizeHref, t, type Lang } from "./i18n";
+import { LANGS, LOCALE_BY_LANG, localizeHref, t, type Lang } from "./i18n";
 import { Rte, rteToText } from "./rte";
 import { getSite, personalizeProjectUid } from "./site";
 import type { Article, Brand, Campaign, Category, Page, Product, Seo } from "./types";
@@ -165,7 +165,10 @@ export async function RouteView({ lang, slug, preview, variant = "" }: { lang: L
   const themeBrand = (r.kind === "page" ? r.page.theme_brand?.[0] : undefined) ?? chrome.siteBrand;
   return (
     <SiteShell lang={lang} path={"/" + slug.join("/")} header={chrome.header} footer={chrome.footer} brand={themeBrand}>
-      {lp.enabled ? <LivePreview apiKey={lp.apiKey} environment={lp.environment} appHost={lp.appHost} /> : null}
+      {lp.enabled ? (
+        <LivePreview apiKey={lp.apiKey} environment={lp.environment} appHost={lp.appHost} locale={LOCALE_BY_LANG[lang]} mode={lp.mode === "preview" ? "preview" : "iframe"} />
+      ) : null}
+      {lp.mode === "preview" ? <PageContextMeta r={r} /> : null}
       {getSite().isGroup && personalizeProjectUid() ? <AffinityTracker projectUid={personalizeProjectUid()!} /> : null}
       {variant && personalizeProjectUid() ? (
         <PersonalizeImpressions projectUid={personalizeProjectUid()!} aliases={variantParamToAliases(variant)} />
@@ -175,11 +178,33 @@ export async function RouteView({ lang, slug, preview, variant = "" }: { lang: L
   );
 }
 
+/**
+ * Preview site only: tells the Live Preview SDK which entry this page is, so "Start Editing"
+ * opens Visual Builder on that entry (read by the SDK's resolvePageContext()).
+ */
+function PageContextMeta({ r }: { r: Resolved }) {
+  const entry =
+    r.kind === "page" ? { uid: r.page.uid, ct: "page" }
+    : r.kind === "product" ? { uid: r.product.uid, ct: "product" }
+    : r.kind === "article" ? { uid: r.article.uid, ct: "article" }
+    : r.kind === "campaign" ? { uid: r.campaign.uid, ct: "campaign" }
+    : r.kind === "brand" ? { uid: r.brand.uid, ct: "brand" }
+    : r.kind === "listing" && r.category ? { uid: r.category.uid, ct: "category" }
+    : undefined;
+  if (!entry) return null;
+  return (
+    <>
+      <meta name="contentstack:entry-uid" content={entry.uid} />
+      <meta name="contentstack:content-type-uid" content={entry.ct} />
+    </>
+  );
+}
+
 function View({ r, lang }: { r: Resolved; lang: Lang }) {
   const ui = t(lang);
   switch (r.kind) {
     case "page":
-      return <Sections sections={r.page.sections} lang={lang} />;
+      return <Sections sections={r.page.sections} lang={lang} tags={r.page.$} />;
 
     case "product": {
       const p = r.product;
