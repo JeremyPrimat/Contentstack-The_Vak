@@ -65,6 +65,7 @@ In Visual Builder (tab 3):
 2. Click **1 Jan 2027** → scroll to the campaign banner: **"New Year Snow · from 1 January"**, **"New year, first tracks. Start it in the mountains."**, CTA **Shop the New Year drop** (release **"New Year Snow"**, scheduled 1 Jan 2027 00:00 UTC).
 3. Right edge, click the **Audiences** icon → **Segmented Experience** → **Audiences**: tick **Snow enthusiasts** (and **Visitors in France**) → close the panel (arrow on its left edge).
    The page now shows the France banner, the hero **"Back for more? The cold front is yours."** and, further down, the New Year banner.
+   Tip: if only one audience is applied (e.g. no France banner), click **Today** then **1 Jan 2027** again to reload with both.
 4. Click **Today** → the banner goes back to "Pack the van. The Alps are calling."
 
 > "What will a snow-interest visitor in France see on New Year's Day? Scheduled content and audiences, previewed before it exists."
