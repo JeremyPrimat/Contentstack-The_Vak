@@ -18,7 +18,8 @@ const ROOT = path.join(__dirname, "..");
 const ENV = fs.readFileSync(path.join(ROOT, ".env.local"), "utf8");
 const DRY = process.argv.includes("--dry-run");
 const API_KEY = ENV.match(/^VAK_SNOW_API_KEY=(.+)$/m)[1].trim();
-const ENVIRONMENT = "development";
+// Also published on the preview environment, so Timeline and Visual Builder (preview site) match production.
+const ENVIRONMENTS = ["development", "preview"];
 
 const HOME_UID = "blt00c6c7414ceb3ba3";
 const CAROUSEL = {
@@ -74,7 +75,7 @@ async function resetHome(stack) {
   }
   // Publish even when unchanged: a published "Trending in the Alps" version must be replaced.
   const fresh = await stack.contentType("page").entry(HOME_UID).fetch({ locale: "en-us" });
-  await fresh.publish({ publishDetails: { environments: [ENVIRONMENT], locales: ["en-us"] }, locale: "en-us" });
+  await fresh.publish({ publishDetails: { environments: ENVIRONMENTS, locales: ["en-us"] }, locale: "en-us" });
   console.log("Home: saved and published");
 }
 
@@ -97,7 +98,7 @@ async function resetGuide(stack) {
   await stack
     .contentType("article")
     .entry(found.uid)
-    .unpublish({ publishDetails: { environments: [ENVIRONMENT], locales: ["en-us", "fr-fr", "it-it", "es-es"] }, locale: "en-us" })
+    .unpublish({ publishDetails: { environments: ENVIRONMENTS, locales: ["en-us", "fr-fr", "it-it", "es-es"] }, locale: "en-us" })
     .catch(() => {}); // never published: nothing to do
 }
 
