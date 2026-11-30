@@ -24,6 +24,15 @@ function Text({ as: Tag, value, tag, edit, placeholder, className }: { as: "h1" 
   return <Tag className={[className, "vb-placeholder"].filter(Boolean).join(" ")} data-placeholder={placeholder} {...tag} />;
 }
 
+/** True when a rich text document has no visible text (Visual Builder creates new ones with one empty paragraph). */
+function rteHasText(node: unknown): boolean {
+  if (!node || typeof node !== "object") return false;
+  const n = node as { text?: string; type?: string; children?: unknown[] };
+  if (typeof n.text === "string") return n.text.trim().length > 0;
+  if (n.type === "img" || n.type === "embed" || n.type === "reference") return true;
+  return (n.children ?? []).some(rteHasText);
+}
+
 /** Empty reference/list field in edit mode: a dashed box that selects the field (Visual Builder opens its picker). */
 function EmptyList({ edit, tag, label }: { edit?: Edit; tag?: Cslp; label: string }) {
   if (!edit) return null;
@@ -194,7 +203,7 @@ function StoryBlock({ data, lang, edit }: Props<"story_block">) {
       <div className="story-copy">
         <Text as="p" className="eyebrow" value={data.eyebrow} tag={tagOf(data, "eyebrow", edit)} edit={edit} placeholder="Eyebrow" />
         <Text as="h2" value={data.heading} tag={tagOf(data, "heading", edit)} edit={edit} placeholder="Add a heading" />
-        {data.body?.children?.length || !edit ? (
+        {rteHasText(data.body) || !edit ? (
           <Rte doc={data.body} cslp={data.$?.body} />
         ) : (
           <div className="rte vb-placeholder" data-placeholder="Tell the story in a few sentences…" {...tagOf(data, "body", edit)} />
