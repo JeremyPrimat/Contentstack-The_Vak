@@ -86,9 +86,12 @@ Légende : ▶ ce que tu fais · 👀 ce qui doit apparaître · 💬 ce que tu 
 
 ▶ Onglet 3 → Visual Builder → en bas au centre, **Editor → Timeline**.
 👀 En haut, une ligne **Today → 1 Jan 2027**.
-▶ Clique **1 Jan 2027**, descends à la bannière de campagne.
+▶ Sur **Today**, descends à la bannière de campagne.
+👀 **« Cyber Week · until 6 December »**, **« Cyber Week: kit up before the cold front. »**, bouton **Shop Cyber Week**.
+💬 *"Today the home runs Cyber Week."*
+▶ Clique **1 Jan 2027**, redescends à la bannière.
 👀 **« New Year Snow · from 1 January »**, **« New year, first tracks. Start it in the mountains. »**, bouton **Shop the New Year drop**.
-💬 *"This is the release 'New Year Snow', scheduled for January 1st. I can see the site as it will be that day."*
+💬 *"This is the release 'New Year Snow', scheduled for January 1st: at midnight it replaces Cyber Week with the New Year drop, nobody has to be awake. I can see the site as it will be that day."*
 ▶ À droite, icône **Audiences** → **Segmented Experience** → coche **Snow enthusiasts** et **Visitors in France** → ferme le panneau. Clique **Today** puis **1 Jan 2027**.
 👀 Bannière France + hero « Back for more? » + bannière Nouvel An.
 💬 *"What will a snow-interest visitor in France see on New Year's Day? Scheduled content and audiences, previewed before it exists."*

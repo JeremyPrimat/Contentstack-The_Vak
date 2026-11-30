@@ -63,14 +63,14 @@ Tab 2 (production, fresh visitor after step 0.2).
 ## 5. Timeline — 1 January + audience (2 min)
 
 In Visual Builder (tab 3):
-1. Bottom centre, switch from **Editor** to **Timeline**. The top bar shows **Today → 1 Jan 2027**.
+1. Bottom centre, switch from **Editor** to **Timeline**. The top bar shows **Today → 1 Jan 2027**. On **Today**, the campaign banner (scroll down) is the live **Cyber Week** one: "Cyber Week: kit up before the cold front.", CTA **Shop Cyber Week**.
 2. Click **1 Jan 2027** → scroll to the campaign banner: **"New Year Snow · from 1 January"**, **"New year, first tracks. Start it in the mountains."**, CTA **Shop the New Year drop** (release **"New Year Snow"**, scheduled 1 Jan 2027 00:00 UTC).
 3. Right edge, click the **Audiences** icon → **Segmented Experience** → **Audiences**: tick **Snow enthusiasts** (and **Visitors in France**) → close the panel (arrow on its left edge).
    The page now shows the France banner, the hero **"Back for more? The cold front is yours."** and, further down, the New Year banner.
    Tip: if only one audience is applied (e.g. no France banner), click **Today** then **1 Jan 2027** again to reload with both.
-4. Click **Today** → the banner goes back to "Pack the van. The Alps are calling."
+4. Click **Today** → the banner goes back to Cyber Week.
 
-> "What will a snow-interest visitor in France see on New Year's Day? Scheduled content and audiences, previewed before it exists."
+> "Today the home runs Cyber Week; on January 1st the release swaps it for the New Year drop, nobody up at midnight. What will a snow-interest visitor in France see on New Year's Day? Scheduled content and audiences, previewed before it exists."
 
 Audience preview also works in **Editor** mode: variant picker **[Base Entry]** → **Snow home hero → Snow enthusiasts** (blue bar "You are viewing the Snow enthusiasts entry variant"; the page reloads once).
 
@@ -115,7 +115,7 @@ Then `?reset-demo` on the group and Snow sites (step 0.2). Nothing to reset for 
 - [ ] Preview site shows **Start Editing** → Visual Builder opens on "Vak Snow home" (not the form).
 - [ ] Clicking the empty top of "Shop by category" selects the block; "+" opens Add Block with images.
 - [ ] Variant picker → Snow enthusiasts → hero changes.
-- [ ] Timeline: Today = "Pack the van…"; 1 Jan 2027 = "New year, first tracks…"; Audiences → Snow enthusiasts + France → hero and banner change.
+- [ ] Timeline: Today = "Cyber Week: kit up before the cold front."; 1 Jan 2027 = "New year, first tracks…"; Audiences → Snow enthusiasts + France → hero and banner change.
 - [ ] Polaris in Visual Builder: `@vak_seo_reviewer` runs and ends with a score and fixes; Executions shows earlier runs.
 - [ ] `node scripts/demo-reset.cjs --dry-run` runs without error.
 
@@ -135,6 +135,6 @@ Then `?reset-demo` on the group and Snow sites (step 0.2). Nothing to reset for 
 - Preview site: Launch project **vak-snow**, environment **preview** (`EDIT_MODE=preview`). Production: `EDIT_MODE=off`.
 - Contentstack environment **preview** (Vak Snow): default Live Preview environment; base URLs on the preview site; mirrors production's published versions (`scripts/mirror-to-preview.cjs`).
 - Personalize project **Vak Snow**: experiences "Local announcement by country", "Snow home hero" (priority over the A/B test) and the A/B test "Hero CTA test" (event `hero_cta_click`); audiences "Visitors in …" and "Snow enthusiasts"; attribute `category_views`. Scripts: `SITE=SNOW node scripts/personalize-geo.cjs`, `node scripts/personalize-snow-enthusiasts.cjs`.
-- Release **New Year Snow** (`blt60b402aa1b184bdd`): First Tracks campaign v10, scheduled 2027-01-01 00:00 UTC on `development` and `preview`. The current draft (v11) is today's text.
+- Release **New Year Snow** (`blt60b402aa1b184bdd`): First Tracks campaign v10 (New Year copy), scheduled 2027-01-01 00:00 UTC on `development` and `preview`. The published version (v12, en-us) is today's Cyber Week copy; the release keeps v10 because release items are pinned to a version.
 - Agent **Vak SEO Reviewer** (Agent OS, project The Vak): On Demand, input *Page URL path*; tools Get All Entries by Content Type, Get Single Entry, Brand Kit voice profile (Vak Snow); read-only.
 - Diagnostics: on the preview site, `<meta name="vak-preview-status">` says `ok` or why a preview request fell back to published content.
