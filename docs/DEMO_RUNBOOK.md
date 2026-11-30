@@ -44,7 +44,7 @@ Tab 3, the **preview site** (production never shows edit buttons or edit tags).
 1. Click **Start Editing** (bottom right) → the home opens **directly in Visual Builder**, environment `preview`.
 2. **Select a whole block:** click the **empty space at the top of a section**, e.g. just above the "Shop by category" heading (clicking the heading itself selects the heading field). The block gets a purple outline, the label "Page : Category tiles (Shop by category)" and its toolbar (move up/down, delete).
 3. **Add a block:** click the **"+"** on the edge of the selected block → **Add Block** opens with **preview images** of each block and categories (Heroes and campaigns / Products and categories / Brand and stores).
-4. Pick one to show it, then **Cancel** (or delete it from the toolbar). Don't save.
+4. Pick **Story block** → **Add**: on the preview site a new block renders as a template (placeholders "Add a heading", "Tell the story…", "Button label", "Add an image"; empty reference fields show a dashed "pick … in the panel" box). Double-click the heading and type. Then delete the block from its toolbar. Don't save.
 
 > "Developers build the blocks once; marketers compose pages visually, with real previews, without a ticket."
 
