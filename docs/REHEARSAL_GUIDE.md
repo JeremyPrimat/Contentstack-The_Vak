@@ -61,7 +61,11 @@ Légende : ▶ ce que tu fais · 👀 ce qui doit apparaître · 💬 ce que tu 
 ▶ Clique le **+** sur le bord du bloc.
 👀 Fenêtre **Add Block** avec des **images de chaque bloc** et des catégories.
 💬 *"Developers build the blocks once, with a preview image. Marketers compose pages from real pictures of the blocks, without a ticket."*
-▶ **Cancel**.
+▶ Choisis **Story block** (tape « story » dans la recherche) → **Add**. Ferme le panneau de droite (flèche sur son bord).
+👀 Le bloc apparaît comme un **modèle** : « Eyebrow », « Add a heading », « Tell the story in a few sentences… », « Button label », « Add an image ».
+▶ Double-clique **Add a heading** et tape un titre.
+💬 *"The new block arrives as a template: I type straight on the page."*
+▶ **Ne sauvegarde pas** : supprime le bloc avec l'icône corbeille de sa barre d'outils (ou recharge la page et choisis de quitter sans enregistrer).
 🛟 Le clic sélectionne le titre au lieu du bloc : clique plus haut, dans la marge vide.
 
 **Checkpoint 05:00**.
