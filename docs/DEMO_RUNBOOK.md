@@ -18,7 +18,7 @@ About 15 minutes inside the 40-minute presentation. One story, mostly on **Vak S
 | Tab | URL | What it shows at the start |
 |---|---|---|
 | 1 | https://the-vak.contentstackapps.com | Group home, banner "Riding from France? Come and see us at The Vak Biarritz and Nice." |
-| 2 | https://vak-snow.contentstackapps.com | Snow production home, hero "Flat country, steep ambitions.", same France banner; the hero button is "Shop jackets" (A) or "Beat the Cold" (B), drawn at random by the A/B test |
+| 2 | https://vak-snow.contentstackapps.com | Snow production home, hero "Flat country, steep ambitions.", same France banner; the hero button is "Shop jackets" or "Beat the Cold" (an A/B test runs in the background; not part of the demo) |
 | 3 | https://vak-snow-preview.contentstackapps.com | Snow **preview** site, "Start Editing" button bottom right |
 | 4 | Agent OS → project The Vak → Agents → **Vak SEO Reviewer** → **Executions** | Finished runs (78/100) |
 
@@ -56,14 +56,13 @@ Tab 2 (production, fresh visitor after step 0.2).
    From the 2nd category visit, the hero becomes **"Back for more? The cold front is yours."** with **Shop the powder kit**, and the France banner stays.
 3. How: each category page view increments a counter (first-party cookie `vak_category_views`) sent to Personalize as the attribute `category_views`; the audience **"Snow enthusiasts"** matches from 2 visits; the experience **"Snow home hero"** serves its variant of the home entry.
 
-4. **A/B test:** Personalize → project Vak Snow → **Hero CTA test** (A/B Test, Active). Variants **A - Shop jackets (control)** / **B - Beat the Cold (Polaris)**, 50/50, metric **hero_cta_click** (sent by the site on hero CTA clicks), target Everyone. **Analytics** shows the conversion rate per variant (40 simulated visitors, 20/20) and "No significant statistical information yet". B's copy was proposed by Polaris in Visual Builder and written in the variant in Visual Builder (subheading) and via the CMA (button label, see FRICTION_LOG 47).
 
 > "No form, no login: behaviour decides the hero. On an e-commerce site, +1 to 2 % conversion from relevance like this is significant revenue. In production the score would come from the CDP (Lytics)."
 
 ## 5. Timeline — 1 January + audience (2 min)
 
 In Visual Builder (tab 3):
-1. Bottom centre, switch from **Editor** to **Timeline**. The top bar shows **Today → 1 Jan 2027**. On **Today**, the campaign banner (scroll down) is the live **Cyber Week** one: "Cyber Week: kit up before the cold front.", CTA **Shop Cyber Week**.
+1. Bottom centre, switch from **Editor** to **Timeline**. The hero is the same on both dates: the change is in the campaign banner, below "Shop by category" and "Best sellers" (scroll in the preview). The top bar shows **Today → 1 Jan 2027**. On **Today**, the campaign banner (scroll down) is the live **Cyber Week** one: "Cyber Week: kit up before the cold front.", CTA **Shop Cyber Week**.
 2. Click **1 Jan 2027** → scroll to the campaign banner: **"New Year Snow · from 1 January"**, **"New year, first tracks. Start it in the mountains."**, CTA **Shop the New Year drop** (release **"New Year Snow"**, scheduled 1 Jan 2027 00:00 UTC).
 3. Right edge, click the **Audiences** icon → **Segmented Experience** → **Audiences**: tick **Snow enthusiasts** (and **Visitors in France**) → close the panel (arrow on its left edge).
    The page now shows the France banner, the hero **"Back for more? The cold front is yours."** and, further down, the New Year banner.
@@ -78,7 +77,7 @@ Audience preview also works in **Editor** mode: variant picker **[Base Entry]** 
 
 In Visual Builder, open **Polaris** (✦ top right; it shows "Page: Vak Snow home").
 1. Type `@vak_seo` → pick **Vak SEO Reviewer** → add "Review this page." → Enter.
-2. The form is prefilled with **Page URL path `/`** → **Continue** → 3 tools "Ready, Runs as you" → **Execute**.
+2. The card usually opens straight on **Connect** ("Prefilled from your last run", path `/`): the 3 tools show **Ready · Runs as you** → **Execute**. If it opens on **On Demand Inputs**: Page URL path `/` → **Continue** → **Execute**.
 3. While it runs (about a minute, 11 steps), switch to **tab 4** → open the latest finished run: score **78/100**, the 3 biggest issues (stronger buyer keywords in the meta title/description, hero image alt text, internal links concentrated on /jackets) and ready-to-paste metadata, e.g.
    - Meta title: *Vak Snow Jackets & Flat-Light Goggles | Gear for the Drive*
    - Meta description: *Pack the van for the Alps. Shop waterproof jackets and flat-light goggles built for grey days, first chair starts, and long road trips south.*
