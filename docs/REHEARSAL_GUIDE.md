@@ -24,10 +24,9 @@ Légende : ▶ ce que tu fais · 👀 ce qui doit apparaître · 💬 ce que tu 
 | Onglet | Adresse | 👀 À l'ouverture |
 |---|---|---|
 | 1 | https://the-vak.contentstackapps.com | Bannière « Riding from France? … », hero « Three boards. One crew. » |
-| 2 | https://vak-snow.contentstackapps.com | Même bannière, hero « Flat country, steep ambitions. », bouton **« Shop jackets » ou « Beat the Cold »** selon le groupe A/B tiré au sort |
+| 2 | https://vak-snow.contentstackapps.com | Même bannière, hero « Flat country, steep ambitions. », bouton « Shop jackets » (ou « Beat the Cold » : un A/B test tourne en fond, on n'en parle pas) |
 | 3 | https://vak-snow-preview.contentstackapps.com | Bouton « Start Editing » en bas à droite |
-| 4 | Personalize → projet **Vak Snow** → Experiences → **Hero CTA test** → Analytics | Courbe A vs B |
-| 5 | Agent OS → projet The Vak → Agents → **Vak SEO Reviewer** → Executions | Un run « Success » |
+| 4 | Agent OS → projet The Vak → Agents → **Vak SEO Reviewer** → Executions | Un run « Success » |
 
 5. Zoom du navigateur à 110 %, notifications coupées, chrono prêt.
 6. **Échauffement** : recharge une fois les onglets 1 à 3 (les sites ne doivent pas « démarrer à froid » pendant la démo).
@@ -70,14 +69,10 @@ Légende : ▶ ce que tu fais · 👀 ce qui doit apparaître · 💬 ce que tu 
 ### 05:00 → 08:30 · Data Cloud : ce que voit le visiteur
 
 ▶ Onglet 2 (production, visiteur neuf).
-💬 *"Now the visitor's side. Geography is already there: France. And look at the button: I'm in an A/B test — I'll come back to that."*
+💬 *"Now the visitor's side. Geography is already there: France."*
 ▶ Clique **Women → Jackets** (ou va sur `/jackets`), reviens sur la home, puis **Goggles** (`/goggles`), reviens sur la home.
 👀 Le hero devient **« Back for more? The cold front is yours. »** avec **Shop the powder kit**, la bannière France reste.
 💬 *"Two visits to snow categories and I'm a 'Snow enthusiast': the home speaks to me. No form, no login — behaviour. On an e-commerce site, one or two percent more conversion from relevance like this is real revenue."*
-▶ Onglet 4 (Personalize) → ouvre **Hero CTA test** (A/B Test, Active) → **Configuration** : variantes **A - Shop jackets (control)** et **B - Beat the Cold (Polaris)** à 50/50, métrique **hero_cta_click**, cible « Everyone ». Puis **Analytics**.
-👀 Courbe « Conversion Rate » A vs B et le message « No significant statistical information yet ».
-💬 *"And when we don't know what works, we test it: half the visitors get 'Shop jackets', half get 'Beat the Cold' — a line Polaris wrote in the Vak Snow voice. Personalize counts clicks on the hero button, and it honestly tells me there isn't enough data yet to call a winner."*
-💡 Les chiffres viennent de 40 visiteurs simulés (20/20) : dis-le si on te le demande.
 🛟 Le hero ne change pas : `https://vak-snow.contentstackapps.com/?audience=snow-enthusiast`.
 
 **Checkpoint 08:30**.
@@ -86,7 +81,7 @@ Légende : ▶ ce que tu fais · 👀 ce qui doit apparaître · 💬 ce que tu 
 
 ▶ Onglet 3 → Visual Builder → en bas au centre, **Editor → Timeline**.
 👀 En haut, une ligne **Today → 1 Jan 2027**.
-▶ Sur **Today**, descends à la bannière de campagne.
+▶ Sur **Today**, **descends** (molette dans l'aperçu) jusqu'à la bannière de campagne, sous « Shop by category » et « Best sellers ». ⚠️ Le haut de page (hero) est identique aux deux dates : le changement est **dans la bannière**.
 👀 **« Cyber Week · until 6 December »**, **« Cyber Week: kit up before the cold front. »**, bouton **Shop Cyber Week**.
 💬 *"Today the home runs Cyber Week."*
 ▶ Clique **1 Jan 2027**, redescends à la bannière.
@@ -103,9 +98,10 @@ Légende : ▶ ce que tu fais · 👀 ce qui doit apparaître · 💬 ce que tu 
 
 ▶ Toujours dans Visual Builder, ouvre **Polaris** (✦ en haut à droite). 👀 Contexte « Page: Vak Snow home ».
 ▶ Tape `@vak_seo`, choisis **Vak SEO Reviewer**, ajoute « Review this page. », Entrée.
-👀 Formulaire prérempli **Page URL path : /** → **Continue** → 3 outils « Ready, Runs as you » → **Execute**.
+👀 La carte **VAK SEO REVIEWER · Waiting for input** s'ouvre directement sur l'étape **Connect** (« Prefilled from your last run » : le chemin `/` est repris du dernier run, pas besoin de **Continue**). Les 3 outils affichent **Ready · Runs as you** → clique **Execute**.
+🛟 Si elle s'ouvre sur **On Demand Inputs** : vérifie **Page URL path = /** → **Continue** → **Execute**.
 💬 *"This is an on-demand agent in Agent OS. I launch it from where I work, it runs with my permissions, and it's read-only: it reviews, it doesn't publish."*
-▶ Pendant qu'il tourne (~1 min), onglet 5 → ouvre le run **Success**.
+▶ Pendant qu'il tourne (~1 min), onglet 4 → ouvre le run **Success**.
 👀 Les étapes (lecture de la page, de la voix de marque), score **78/100**, 3 problèmes, meta title et description prêts à coller.
 💬 *"And here's a finished run: a score, the three biggest issues, and copy-ready fixes in the Vak Snow voice. Polaris built this agent from one paragraph."*
 ▶ Reviens dans Polaris : le run en direct est terminé.
@@ -129,14 +125,13 @@ Légende : ▶ ce que tu fais · 👀 ce qui doit apparaître · 💬 ce que tu 
 | 2 | Content Cloud : Visual Builder, sélection de bloc, « + » avec aperçus | ☐ | |
 | 3 | Data Cloud : géo (bannière France sans paramètre) | ☐ | |
 | 4 | Data Cloud : comportement (2 catégories → hero Snow enthusiasts) | ☐ | |
-| 5 | Data Cloud : A/B test (2 variantes, métrique, résultats) | ☐ | |
-| 6 | Timeline : release du 1er janvier + audiences | ☐ | |
-| 7 | **Polaris** : utilisé dans le Visual Builder | ☐ | |
-| 8 | **Agent OS** : agent **on demand** lancé + résultat d'un run | ☐ | |
-| 9 | Phrase AXP de conclusion | ☐ | |
+| 5 | Timeline : release du 1er janvier + audiences | ☐ | |
+| 6 | **Polaris** : utilisé dans le Visual Builder | ☐ | |
+| 7 | **Agent OS** : agent **on demand** lancé + résultat d'un run | ☐ | |
+| 8 | Phrase AXP de conclusion | ☐ | |
 | | **Total** (cible ≤ 15:00) | | |
 
-Si tu dépasses : coupe d'abord le passage FR/IT (étape 00:00), puis l'ouverture de l'A/B test (garde la phrase), puis le run en direct de l'agent (montre seulement le run terminé).
+Si tu dépasses : coupe d'abord le passage FR/IT (étape 00:00), puis le run en direct de l'agent (montre seulement le run terminé).
 
 ## D. Si on te pose une question en route
 
