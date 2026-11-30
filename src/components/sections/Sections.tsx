@@ -5,23 +5,58 @@ import type { Cslp, Section } from "@/lib/types";
 import { CtaButton, Media, ProductCard, SmartLink } from "../ui";
 
 type SectionData<K extends string> = Section extends infer S ? (S extends Record<K, infer V> ? V : never) : never;
-type Props<K extends string> = { data: SectionData<K>; lang: Lang };
+/** Edit tag for a field of this block, built from the block path when the entry has no value yet (new block). */
+type Edit = (field: string) => Cslp;
+type Props<K extends string> = { data: SectionData<K>; lang: Lang; edit?: Edit };
 
-function HeroCarousel({ data, lang }: Props<"hero_carousel">) {
+/** Field tag: the SDK's one when the field has a value, else one built from the block path (edit mode only). */
+function tagOf(data: { $?: Record<string, Cslp> } | undefined, field: string, edit?: Edit, path = field): Cslp | undefined {
+  return data?.$?.[field] ?? edit?.(path);
+}
+
+/**
+ * Text field: its value, or, in edit mode, an empty tagged element showing a placeholder (CSS :empty::before),
+ * so a block just added in Visual Builder looks like a template and the marketer can click and type in place.
+ */
+function Text({ as: Tag, value, tag, edit, placeholder, className }: { as: "h1" | "h2" | "h3" | "p" | "span"; value?: string; tag?: Cslp; edit?: Edit; placeholder: string; className?: string }) {
+  if (value) return <Tag className={className} {...tag}>{value}</Tag>;
+  if (!edit) return null;
+  return <Tag className={[className, "vb-placeholder"].filter(Boolean).join(" ")} data-placeholder={placeholder} {...tag} />;
+}
+
+/** Empty reference/list field in edit mode: a dashed box that selects the field (Visual Builder opens its picker). */
+function EmptyList({ edit, tag, label }: { edit?: Edit; tag?: Cslp; label: string }) {
+  if (!edit) return null;
+  return <div className="vb-placeholder-box" {...tag}>{label}</div>;
+}
+
+/** Button placeholder for an empty CTA label in edit mode. */
+function CtaOrPlaceholder({ cta, lang, edit, path = "cta.label" }: { cta?: Parameters<typeof CtaButton>[0]["cta"]; lang: Lang; edit?: Edit; path?: string }) {
+  if (cta?.label || !edit) return <CtaButton cta={cta} lang={lang} />;
+  return <span className="btn btn-primary vb-placeholder" data-placeholder="Button label" {...(cta?.$?.label ?? edit(path))} />;
+}
+
+function HeroCarousel({ data, lang, edit }: Props<"hero_carousel">) {
   const slides = data.slides ?? [];
+  if (!slides.length && edit)
+    return (
+      <section className="section container">
+        <EmptyList edit={edit} tag={tagOf(data, "slides", edit)} label="Hero carousel: add a slide in the panel on the right →" />
+      </section>
+    );
   return (
     <section className="hero" {...data.$?.slides}>
       <div className="hero-track">
         {slides.map((s, i) => (
           <div key={i} className={`hero-slide activity-${s.activity ?? "all"}`} id={`slide-${i}`}>
-            <Media asset={s.image} className="hero-media" tone="dark" cslp={s.$?.image} />
+            <Media asset={s.image} className="hero-media" tone="dark" label={edit && !s.image?.url ? "Add a background image" : undefined} cslp={tagOf(s, "image", edit, `slides.${i}.image`)} />
             <div className="hero-copy container">
-              {s.eyebrow ? <p className="eyebrow" {...s.$?.eyebrow}>{s.eyebrow}</p> : null}
-              <h1 {...s.$?.heading}>{s.heading}</h1>
-              {s.subheading ? <p className="lede" {...s.$?.subheading}>{s.subheading}</p> : null}
+              <Text as="p" className="eyebrow" value={s.eyebrow} tag={tagOf(s, "eyebrow", edit, `slides.${i}.eyebrow`)} edit={edit} placeholder="Eyebrow" />
+              <Text as="h1" value={s.heading} tag={tagOf(s, "heading", edit, `slides.${i}.heading`)} edit={edit} placeholder="Add a headline" />
+              <Text as="p" className="lede" value={s.subheading} tag={tagOf(s, "subheading", edit, `slides.${i}.subheading`)} edit={edit} placeholder="Add a subheading" />
               {/* Conversion metric of the hero A/B test (PersonalizeEvents). */}
               <span className="hero-cta" data-personalize-event="hero_cta_click">
-                <CtaButton cta={s.cta} lang={lang} />
+                <CtaOrPlaceholder cta={s.cta} lang={lang} edit={edit} path={`slides.${i}.cta.label`} />
               </span>
             </div>
           </div>
@@ -38,10 +73,11 @@ function HeroCarousel({ data, lang }: Props<"hero_carousel">) {
   );
 }
 
-function UniverseTiles({ data, lang }: Props<"universe_tiles">) {
+function UniverseTiles({ data, lang, edit }: Props<"universe_tiles">) {
   return (
     <section className="section container">
-      {data.heading ? <h2 {...data.$?.heading}>{data.heading}</h2> : null}
+      <Text as="h2" value={data.heading} tag={tagOf(data, "heading", edit)} edit={edit} placeholder="Add a heading" />
+      {!data.tiles?.length ? <EmptyList edit={edit} tag={tagOf(data, "tiles", edit)} label="Brand tiles: add a tile in the panel on the right →" /> : null}
       <div className="grid grid-3">
         {(data.tiles ?? []).map((tile, i) => {
           const brand = tile.brand?.[0];
@@ -61,13 +97,14 @@ function UniverseTiles({ data, lang }: Props<"universe_tiles">) {
   );
 }
 
-function ProductCarousel({ data, lang }: Props<"product_carousel">) {
+function ProductCarousel({ data, lang, edit }: Props<"product_carousel">) {
   return (
     <section className="section container">
       <div className="section-head">
-        {data.heading ? <h2 {...data.$?.heading}>{data.heading}</h2> : null}
+        <Text as="h2" value={data.heading} tag={tagOf(data, "heading", edit)} edit={edit} placeholder="Add a heading, e.g. Best sellers" />
         <CtaButton cta={data.cta} lang={lang} />
       </div>
+      {!data.products?.length ? <EmptyList edit={edit} tag={tagOf(data, "products", edit)} label="Products: pick them in the panel on the right →" /> : null}
       <div className="rail" {...data.$?.products}>
         {(data.products ?? []).map((p) => (
           <ProductCard key={p.uid} product={p} lang={lang} />
@@ -77,9 +114,14 @@ function ProductCarousel({ data, lang }: Props<"product_carousel">) {
   );
 }
 
-function CampaignBanner({ data, lang }: Props<"campaign_banner">) {
+function CampaignBanner({ data, lang, edit }: Props<"campaign_banner">) {
   const c = data.campaign?.[0];
-  if (!c) return null;
+  if (!c)
+    return edit ? (
+      <section className="section container">
+        <EmptyList edit={edit} tag={tagOf(data, "campaign", edit)} label="Campaign banner: pick a campaign in the panel on the right →" />
+      </section>
+    ) : null;
   return (
     <section className={`campaign-banner layout-${data.layout ?? "full"}`}>
       <div className="container campaign-inner">
@@ -102,10 +144,11 @@ function CampaignBanner({ data, lang }: Props<"campaign_banner">) {
   );
 }
 
-function CategoryTiles({ data, lang }: Props<"category_tiles">) {
+function CategoryTiles({ data, lang, edit }: Props<"category_tiles">) {
   return (
     <section className="section container">
-      {data.heading ? <h2 {...data.$?.heading}>{data.heading}</h2> : null}
+      <Text as="h2" value={data.heading} tag={tagOf(data, "heading", edit)} edit={edit} placeholder="Add a heading, e.g. Shop by category" />
+      {!data.categories?.length ? <EmptyList edit={edit} tag={tagOf(data, "categories", edit)} label="Categories: pick them in the panel on the right →" /> : null}
       <div className="grid grid-2" {...data.$?.categories}>
         {(data.categories ?? []).map((cat) => (
           <SmartLink key={cat.uid} href={cat.url} lang={lang} className="category-tile">
@@ -121,11 +164,12 @@ function CategoryTiles({ data, lang }: Props<"category_tiles">) {
   );
 }
 
-function BrandGrid({ data, lang }: Props<"brand_grid">) {
+function BrandGrid({ data, lang, edit }: Props<"brand_grid">) {
   return (
     <section className="section container" id="brands">
-      {data.heading ? <h2 {...data.$?.heading}>{data.heading}</h2> : null}
-      {data.intro ? <p className="lede narrow" {...data.$?.intro}>{data.intro}</p> : null}
+      <Text as="h2" value={data.heading} tag={tagOf(data, "heading", edit)} edit={edit} placeholder="Add a heading" />
+      <Text as="p" className="lede narrow" value={data.intro} tag={tagOf(data, "intro", edit)} edit={edit} placeholder="Add an intro" />
+      {!data.brands?.length ? <EmptyList edit={edit} tag={tagOf(data, "brands", edit)} label="Brands: pick them in the panel on the right →" /> : null}
       <div className="grid grid-3">
         {(data.brands ?? []).map((b) => (
           <div key={b.uid} className="brand-card" style={{ ["--brand" as string]: b.accent_color }}>
@@ -144,25 +188,30 @@ function BrandGrid({ data, lang }: Props<"brand_grid">) {
   );
 }
 
-function StoryBlock({ data, lang }: Props<"story_block">) {
+function StoryBlock({ data, lang, edit }: Props<"story_block">) {
   return (
     <section className={`section container story story-${data.image_position ?? "right"}`}>
       <div className="story-copy">
-        {data.eyebrow ? <p className="eyebrow" {...data.$?.eyebrow}>{data.eyebrow}</p> : null}
-        {data.heading ? <h2 {...data.$?.heading}>{data.heading}</h2> : null}
-        <Rte doc={data.body} cslp={data.$?.body} />
-        <CtaButton cta={data.cta} lang={lang} />
+        <Text as="p" className="eyebrow" value={data.eyebrow} tag={tagOf(data, "eyebrow", edit)} edit={edit} placeholder="Eyebrow" />
+        <Text as="h2" value={data.heading} tag={tagOf(data, "heading", edit)} edit={edit} placeholder="Add a heading" />
+        {data.body?.children?.length || !edit ? (
+          <Rte doc={data.body} cslp={data.$?.body} />
+        ) : (
+          <div className="rte vb-placeholder" data-placeholder="Tell the story in a few sentences…" {...tagOf(data, "body", edit)} />
+        )}
+        <CtaOrPlaceholder cta={data.cta} lang={lang} edit={edit} />
       </div>
-      <Media asset={data.image} tone="soft" className="story-media" cslp={data.$?.image} />
+      <Media asset={data.image} tone="soft" className="story-media" label={edit && !data.image?.url ? "Add an image" : undefined} cslp={tagOf(data, "image", edit)} />
     </section>
   );
 }
 
-function StoreList({ data, lang }: Props<"store_list">) {
+function StoreList({ data, lang, edit }: Props<"store_list">) {
   return (
     <section className="section container">
-      {data.heading ? <h2 {...data.$?.heading}>{data.heading}</h2> : null}
-      {data.intro ? <p className="lede narrow" {...data.$?.intro}>{data.intro}</p> : null}
+      <Text as="h2" value={data.heading} tag={tagOf(data, "heading", edit)} edit={edit} placeholder="Add a heading" />
+      <Text as="p" className="lede narrow" value={data.intro} tag={tagOf(data, "intro", edit)} edit={edit} placeholder="Add an intro" />
+      {!data.stores?.length ? <EmptyList edit={edit} tag={tagOf(data, "stores", edit)} label="Stores: pick them in the panel on the right →" /> : null}
       <div className="grid grid-2">
         {(data.stores ?? []).map((s) => (
           <article key={s.uid} className="store-card">
@@ -201,7 +250,10 @@ const VB_EMPTY_BLOCK_PARENT_CLASS = "visual-builder__empty-block-parent";
 export function Sections({ sections, lang, tags }: { sections?: Section[]; lang: Lang; tags?: Record<string, Cslp> }) {
   const list = sections ?? [];
   const blocks = list.map((section, i) => {
-    const block = renderBlock(section, i, lang);
+    const base = tags?.[`sections__${i}`]?.["data-cslp"];
+    const type = Object.keys(section)[0];
+    const edit: Edit | undefined = base ? (field) => ({ "data-cslp": `${base}.${type}.${field}` }) : undefined;
+    const block = renderBlock(section, i, lang, edit);
     return tags ? (
       <div key={i} className="vb-block" {...tags[`sections__${i}`]}>
         {block}
@@ -218,26 +270,26 @@ export function Sections({ sections, lang, tags }: { sections?: Section[]; lang:
   );
 }
 
-function renderBlock(section: Section, i: number, lang: Lang) {
+function renderBlock(section: Section, i: number, lang: Lang, edit?: Edit) {
         const [type, data] = Object.entries(section)[0] ?? [];
         const key = `${type}-${i}`;
         switch (type) {
           case "hero_carousel":
-            return <HeroCarousel key={key} data={data as never} lang={lang} />;
+            return <HeroCarousel key={key} data={data as never} lang={lang} edit={edit} />;
           case "universe_tiles":
-            return <UniverseTiles key={key} data={data as never} lang={lang} />;
+            return <UniverseTiles key={key} data={data as never} lang={lang} edit={edit} />;
           case "product_carousel":
-            return <ProductCarousel key={key} data={data as never} lang={lang} />;
+            return <ProductCarousel key={key} data={data as never} lang={lang} edit={edit} />;
           case "campaign_banner":
-            return <CampaignBanner key={key} data={data as never} lang={lang} />;
+            return <CampaignBanner key={key} data={data as never} lang={lang} edit={edit} />;
           case "category_tiles":
-            return <CategoryTiles key={key} data={data as never} lang={lang} />;
+            return <CategoryTiles key={key} data={data as never} lang={lang} edit={edit} />;
           case "brand_grid":
-            return <BrandGrid key={key} data={data as never} lang={lang} />;
+            return <BrandGrid key={key} data={data as never} lang={lang} edit={edit} />;
           case "story_block":
-            return <StoryBlock key={key} data={data as never} lang={lang} />;
+            return <StoryBlock key={key} data={data as never} lang={lang} edit={edit} />;
           case "store_list":
-            return <StoreList key={key} data={data as never} lang={lang} />;
+            return <StoreList key={key} data={data as never} lang={lang} edit={edit} />;
           default:
             return null;
         }
