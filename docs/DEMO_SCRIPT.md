@@ -1,200 +1,63 @@
-# The Vak on Contentstack AXP — full demo script
+# Demo script — The Vak on Contentstack (spoken text, ~15 min)
 
-Reading guide: **▶** = what you click · *italics* = what you say (in your own words, don't read it) · 💡 = point to land · 🛟 = fallback.
-Target: **25 minutes** + questions. One-page version: `docs/DEMO_SCRIPT_SHORT.md`.
+The words only. The clicks are in [REHEARSAL_GUIDE.md](REHEARSAL_GUIDE.md), section by section, same timings.
 
----
+## 0. Slide "Three things to look for" (~30 s)
 
-## Before the call (15 min)
+"In the demo, look for three things: experiences with Data Cloud, operations with Content Cloud, and efficiency with Agent OS — with Polaris as the way people talk to all of it. And for each one, I'll tell you how a partner would pitch it to a client."
 
-1. `node scripts/demo-reset.cjs` → Vak Snow home back to "Best sellers", Polaris guide back to its draft.
-2. Browser, **private window** (no Personalize cookies), tabs in this order:
-   1. https://the-vak.contentstackapps.com
-   2. https://the-vak.contentstackapps.com/lp/first-snow
-   3. https://vak-snow.contentstackapps.com
-   4. Contentstack → stack **Vak Snow** → entry *Vak Snow home* (Visual Builder)
-   5. Contentstack → **Studio** → project → template *Landing page*
-   6. Personalize → project → experiences list
-   7. Lytics (Contentstack) → project *The Vak* → Dashboard
-   8. Agent OS → Agents → *Vak Demand agent* (and *Vak Campaign Builder* in a second tab)
-   9. Contentstack → stack **Vak Snow** → article *Layering for a cold front*
-   10. Launch → the four projects
-3. Warm up once: open each site page, so nothing is cold-starting during the demo.
-4. Zoom the browser to 110–125 %. Close Slack/notifications.
+## 1. The group site (~2 min)
 
----
+"This is The Vak, a boardsports group with three brands, four markets and four languages. Each brand has its own stack, built from the same content model and the same front end. That's the website factory model: the brands share the building blocks, the content model and the governance, but each keeps its own identity.
 
-## 0. Hook — 1 min
+Commercially, that's a strong argument for a group: launching a new brand or a new country isn't a new project anymore, it's a stack clone and a configuration. Faster time to market, and one platform to maintain instead of ten.
 
-▶ Tab 1, the group home.
+Same page in French, in Italian: the language and the market are separate.
 
-*"This is The Vak, a fictional boardsports group born in Amsterdam: three brands, Vak Surf, Vak Skate and Vak Snow, four markets, the Netherlands, France, Italy and Spain, and four languages. Everything you'll see is live, built on a Contentstack trial."*
+And notice the banner at the top: the site already knows I'm riding from France, and it points me to our French stores. I haven't logged in or clicked anything. We'll come back to that."
 
-*"I'll show it the way Contentstack talks about itself now: AXP, the Agentic Experience Platform. Content Cloud, Data Cloud, Agent OS. And I'll follow one story: a cold front is coming to the Alps, and we want to react."*
+## 2. The Snow site and visual editing (~3 min)
 
-💡 Name the three pillars up front; you'll tick them off one by one.
+"Now Vak Snow, the brand we'll use for the rest of the demo. This is its preview site: production never shows editing tools.
 
----
+A marketer clicks Start Editing and lands directly on the page, in Visual Builder, not in a form. That's important: business teams don't think in fields and content types, they think in pages.
 
-## 1. Content Cloud — the site factory — 3 min
+I click the empty space of a section and I select the whole block: I can move it, duplicate it, delete it. I hit plus, and I see every block the developers built, with a real preview image. I add a story block: it arrives as a template, and I type straight on the page. No developer needed. I won't save it.
 
-▶ Open the four sites quickly (group, Surf, Skate, Snow). ▶ Launch tab: four projects.
+For a marketing team, that changes the pace: a campaign page that used to wait for a development sprint can go live the same day. For the client's IT team, it means fewer small tickets and more time for real projects. And for the partner, it's a cleaner handover: the client is autonomous, and the partner can focus on higher-value work."
 
-*"Four sites, one Next.js codebase. Each brand has its own stack, so each brand team owns its content, but they all share the same content model: global fields for SEO and calls to action, taxonomies for activity, gender and market, the same content types. A new brand is a stack clone plus one environment variable on Launch, not a new project."*
+## 3. Personalisation, from the visitor's side (~3 min)
 
-*"Markets and languages are separate on purpose: market is a taxonomy, language is a locale. The Netherlands is a market served in English."*
+"Data Cloud is best seen from the visitor's side, because that's what the client's customers experience.
 
-▶ Change the language on the group site (FR → IT).
+Location is the first signal: you've seen the French banner, with no login and nothing in the URL.
 
-💡 Partner angle: *"This is the pattern I'd bring to a multi-brand client: a factory, not four builds."*
+Behaviour is the second. I visit jackets, I come back to the home, I visit goggles, I come back again. Two visits to snow categories and I'm in the 'Snow enthusiasts' audience: the hero now says 'Back for more? The cold front is yours.' The visitor gets what they came for, without searching for it.
 
-🛟 If a site is slow: it's ISR, refresh once.
+Commercially, this is where it gets interesting. Even one or two percent more conversion is significant for an e-commerce business. As an illustration — not a client case — for a retailer making 50 million euros online, one percent more is half a million euros a year, from the same traffic.
 
----
+And on the marketing side, it's not one generic homepage for everyone anymore: the team decides which audiences matter, and Contentstack serves each one the right content."
 
-## 2. Content Cloud — editing for marketers — 4 min
+## 4. The Timeline (~3 min)
 
-### Visual Builder + block previews (2 min)
-▶ Tab 4, *Vak Snow home* in Visual Builder. Click the hero headline, change a word, show the preview update. Undo.
-▶ Click **Add block** between two sections: the menu shows **preview images and categories** (Heroes and campaigns / Products and categories / Brand and stores).
+"Now the Timeline. Today, the home runs our Cyber Week campaign. I planned a New Year campaign with Claude, through the Contentstack MCP: a release scheduled for January 1st. When I move to January 1st, the banner becomes the New Year drop. At midnight the release swaps it, nobody has to be awake.
 
-*"Editors edit on the page itself. And when they add a block, they pick it from pictures of the real block, not from a list of names."*
+And I can combine it with audiences: what will a snow enthusiast in France see on New Year's Day? The French banner, the enthusiast hero and the New Year campaign, all previewed before they exist.
 
-### Studio (2 min)
-▶ Tab 2, `/lp/first-snow` on the site. ▶ Tab 5, Studio: the template connected to the *Landing page* content type, the Vak components on the left (hero, promo banner, story, card section).
+Why does it matter? Think about the biggest days of the year for a retailer: Black Friday and Cyber Week, the January sales, a product drop. Several campaigns overlap, marketing, merchandising and legal all have to approve, and everything goes live at midnight. Today, most teams discover mistakes on launch day, exactly when a mistake costs the most.
 
-*"Studio is the newest piece. Developers register the brand's components once: same markup, same CSS as the site. Marketers compose landing pages with them, bound to CMS fields. Every landing page entry gets its URL from the template. No developer in the loop for a new campaign page."*
+With the Timeline, the team reviews the future site in advance, for each audience, and launches with confidence. Commercially, it reduces risk on the days that bring the most revenue, and it's a strong differentiator for a partner pitching Contentstack."
 
-💡 *"The site header and footer stay around Studio pages, and Personalize still works on them. You'll see that in a minute."*
+## 5. Polaris and Agent OS (~3 min)
 
----
+"Finally, efficiency. Without leaving the editor, I open Polaris and call an on-demand agent with @: the Vak SEO Reviewer. It's built in Agent OS — Polaris built it from one paragraph. It runs as me, with my permissions, and it's read-only: it reviews and proposes, the human decides.
 
-## 3. Data Cloud — geographic personalization — 2 min
+It reads the page and the Vak Snow brand voice, and checks the content against SEO best practices. While it runs, here's a result from an earlier run: a score of 78 out of 100, the three biggest issues, and a meta title and description ready to paste, in the brand's voice.
 
-▶ Tab 1. Point at the announcement bar: *"Riding from France? Come and see us at The Vak Biarritz and Nice."*
-▶ Add `?market=it` → Milano. ▶ Tab 2: `/lp/first-snow?market=es` → Barcelona.
+Why it matters: SEO is traffic, and traffic is revenue. A content team can't manually review every page in every language, but an agent can, so the team scales without adding headcount."
 
-*"Personalize matches visitors by country, from their IP, at the edge. I'm in France, so I get Biarritz and Nice. The `?market=` parameter lets me show the other countries without a VPN: it's an override in the audience itself."*
+## 6. Close (~30 s)
 
-*"The announcement is a variant of the header entry, so it follows the visitor on every page and in every language, including the Studio page."*
+"Content Cloud holds the content, Data Cloud knows the visitor, Agent OS acts on both, and Polaris is how people talk to it.
 
-💡 One experience, four audiences, sixteen variants (4 countries × 4 languages), and none of it is code.
-
-🛟 If geo shows nothing: `?market=fr`.
-
----
-
-## 4. Data Cloud — behavioral personalization — 2 min
-
-▶ Group home: hero starts with *"Three boards. One crew."*
-▶ Scroll to the brand cards → **Vak Snow → Our story** (`/brands/vak-snow`), back to the home, **Our story** again, back to the home → hero now starts with ***"Flat country, steep ambitions."*** (Vak Snow).
-
-*"Each visit to a brand page raises an engagement score, a Personalize attribute. From the second visit, this visitor is a 'Snow rider', and the home leads with Snow. Clicking through to a brand site does it in one step."*
-
-*"In production, that score would come from Lytics, our CDP. I'd love to show Lytics audiences doing this, but my trial won't let me into the Lytics audience builder, so for today the front end computes a simple counter and sends it to Personalize. Same mechanism, simpler data source."*
-
-🛟 If the hero doesn't switch: add `?affinity=snow`.
-
----
-
-## 5. Data Cloud — Lytics — 1 min
-
-▶ Tab 7, Lytics dashboard: events arriving. ▶ Tab 6, Personalize: open an audience picker → the **Lytics audiences** (Highly Engaged, Currently Engaged…) are already listed.
-
-*"The Lytics tag is on all four sites and the project is connected to the stack, Launch and Personalize. The Lytics audiences already show up inside Personalize. That's the bridge between the CDP and the experience."*
-
-💡 Keep it short: it's context for the Data Cloud story, not a feature tour.
-
----
-
-## 6. Agent OS — the Demand agent — 5 min
-
-*"Now the cold front. Our trend tool says: snow in the Alps this weekend, searches for insulated jackets up 180% in Italy and France. Normally that's an email, a ticket, and the home page changes on Monday. Here's how it works with an agent."*
-
-▶ Tab 3, Vak Snow site: *Best sellers* carousel, Polder first.
-▶ Tab 8, Agent OS: show the agent: **Trigger On Demand** (2 inputs), **Tools** Get Single Entry + Update an Entry, **Instructions**.
-
-*"Three things define an agent: when it runs, what it can touch, and how it should think. Notice what's missing: there's no publish tool."*
-
-▶ **Run** → Polaris opens with `@vak_demand_agent` → fill the inputs:
-- Trend signal: `Cold front in the Alps this weekend (IT, FR): searches +180% for insulated jackets, +95% for spherical goggles. Push Ijs and Helder.`
-- Headline: `Trending in the Alps`
-
-▶ Continue → **Connect**: *"Runs as you: it only has my permissions."* → **Execute**.
-▶ It reads the page, then **stops and asks for confirmation** before *Update an Entry*. Expand **Sections (5)**: *"All five blocks are there; it only touches the carousel."* → **Update**.
-▶ Read the answer: old order, new order, *"Waiting for human review before publishing."*
-▶ Open the entry → Live Preview → **Publish** → Tab 3, refresh (≤ 60 s): *Trending in the Alps*, Ijs and Helder first.
-
-*"Four guardrails: a human launches it, it runs with my rights, it asks before it writes, and it can't publish. And every run is logged in Executions."*
-
-💡 Expected result if you need to describe it: carousel heading "Trending in the Alps", order Ijs → Helder → Polder → Mist, a new unpublished version of the home, other blocks unchanged.
-
-🛟 If the agent fails: open **Executions** to show the trace, and say what it does. Then publish nothing and move on.
-
-### 6b. The Campaign Builder — an agent built by an agent — 3 min (optional but strong)
-
-*"The first agent edits what exists. The second one creates something new, and Polaris built it for me from one paragraph."*
-
-▶ Agent OS → *Vak Campaign Builder*: show the trigger (On Demand, input *Campaign brief*), the 5 tools (including **Brand Kit · Get All Voice Profiles**), the step-by-step instructions, no publish tool.
-*"I wrote one paragraph in 'New Agent'. Polaris read the available actions and proposed the trigger, the tools and these instructions. I only tightened the details."*
-
-▶ **Run** → brief: `Cold front weekend in the Alps for Italian and French riders, 5 to 8 December 2026. Push insulated jackets and flat-light goggles.` → Continue → Execute → it reads the products, the Vak Snow voice and the market terms → **"Create this entry?"** → Create.
-▶ Open the new campaign in Vak Snow: headline *"Insulated layers for grey days"*, Ijs + Mist + Helder, markets IT and FR, no image yet. *"A designer adds the photo, someone approves, then it goes live at /campaigns/cold-front-alps-weekend."*
-
-🛟 The URL is unique: run `node scripts/demo-reset.cjs` before a second run with the same brief.
-
----
-
-## 7. Polaris — working on content — 4 min
-
-*"The agent changed what we sell. Now the content around it. Here's a guide a junior writer drafted for the cold front."*
-
-▶ Tab 9, *Layering for a cold front* (draft). Read the first line out loud: *"Get ready for the ULTIMATE winter adventure!!!"* (smile). Open **Polaris** (✦, top right): it takes the entry as context.
-
-1. `Rewrite the first paragraph of this guide's body in the Vak Snow voice from the Brand Kit: casual, informative, a little self-mockery about being Dutch in the mountains, no exclamation marks, no extreme-sports bravado. Keep it under 45 words. Show me the new paragraph only, don't change the entry.`
-   → it lists the Brand Kits and voice profiles by itself. *"The Brand Kit holds each brand's voice. Polaris writes Vak Snow, not generic marketing."*
-2. `Which Vak Snow products should this guide link to in Related products, and why? Look at the product entries of this stack.`
-   → Polder, Ijs, Mist, and it explains why it leaves Helder out.
-3. `Fill this entry's Excerpt (max 25 words) and its SEO meta title (max 60 characters) and meta description (max 155 characters), in the Vak Snow voice. Also add those three products to Related products. Don't publish.`
-   → **"Update this entry?"** card → Update. *"Same guardrail as the agents: it proposes, I confirm."*
-4. `Translate this guide into Italian (it-it) for our Milano store, following the Brand Kit translation rules, and save it as the it-it version of this entry. Don't publish.`
-   → **"Localize this entry?"** → Confirm → switch the entry to Italian: "tu", "maschere", product names and VLT kept.
-   *"The Knowledge Vault holds the translation rules. And the Review workflow with its publish rule means it can only go live once it's Approved."*
-
-▶ Optional, if time: Vak Surf → *Choose a winter wetsuit* in fr-fr: the same flow, already **Approved** and live at `/fr/guides/choose-a-winter-wetsuit`.
-
-🛟 If Polaris is slow, run step 1 only and show the Surf guide as the finished example.
-
----
-
-## 8. Partner angle — 2 min
-
-*"A word on how this was built, because that's the job I'm applying for. I built it AI-first: Claude Code with the Contentstack MCP server for the content model and seed content, the CLI and the Management API for what MCP can't do yet (assets, locales, Personalize), and idempotent scripts, so every step can be replayed on a new client stack."*
-
-*"And I kept a friction log: thirty-five points, each with time lost and what Contentstack could improve for partners. A few examples: the CLI stack clone drops taxonomies silently, entry variants publish silently without the 3.2 API version, and the audience builder's 'has no value' operator was saved as a double negation."*
-
-💡 This is your differentiator: you used the product like a partner would, and you can feed it back to the product team.
-
----
-
-## 9. Close — 1 min
-
-*"Content Cloud holds the content, Data Cloud knows the visitor, Agent OS acts on both, and Polaris is how people talk to it. What you saw is one loop: a signal in the data, an agent that acts, a human who decides, and a live change, in four markets. That's what I'd help partners build."*
-
----
-
-## Questions you may get
-
-- **Why one stack per brand?** Ownership, permissions and release pace per brand team; the shared model keeps one front end. The trade-off is content shared across brands (stores): it lives in the group stack.
-- **Why not entry variants for everything?** Variants are great for overrides (hero order, announcement). Reordering modular blocks in a variant didn't take effect on the CDA (friction log row 24), so the hero variant reorders slides inside the block.
-- **How is caching handled with personalization?** The proxy resolves the variant at the edge and rewrites to a variant-specific path, so ISR caches one copy per variant.
-- **What would you do with Lytics in production?** Replace the front-end counter with Lytics behavioral scores and content affinity; Personalize audiences reference Lytics audiences directly.
-- **How do you stop an agent going rogue?** On-demand trigger, runs as the user, confirmation mode, no publish tool, workflow and publish rules, and the Executions log.
-- **What would you build next?** An event-driven QA agent (on entry update: brand voice and SEO check), the Demand agent fed by a real trend source (Lytics, search console) through its HTTP trigger, and Automate to revalidate Launch on publish.
-- **Is the content real?** Each stack has a model, products, campaigns, and guides in four languages (11 published guides and stories, written with the Brand Kit voices). Photos are royalty-free Unsplash images plus Boardriders photos used with permission.
-
----
-
-## Reset after a rehearsal
-
-`node scripts/demo-reset.cjs` · close the private window (clears `vak_*_views` and Personalize cookies).
+One last point: I built this whole site AI-first, with Claude Code and the Contentstack MCP, in days, not months, on Contentstack best practices: a clean content model, visual editing, personalisation. For a partner, that's the key message: delivering Contentstack faster means lower delivery costs and better margins, which is exactly what makes them recommend it. And I kept a friction log of what I'd improve for partners — happy to go through it."
